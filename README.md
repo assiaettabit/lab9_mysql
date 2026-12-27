@@ -98,3 +98,21 @@ python cli.py delete-course 3
 **Résultat :** l'ajout, l'affichage, la modification et la suppression fonctionnent.
 
 ![Étape 4](etape4.png)
+
+## Étape 5 : Automatisation du backup via Python
+
+Le script `backup.py` appelle `mysqldump` pour sauvegarder la base `universite`.
+
+```bat
+python backup.py
+dir dump_*
+```
+
+**Explication :**
+- Le nom du fichier contient la date et l'heure, donc chaque sauvegarde est conservée.
+- `--routines` et `--triggers` incluent les procédures, fonctions et déclencheurs.
+- `check=True` arrête le script si `mysqldump` échoue.
+
+**Résultat :** le fichier `dump_universite_20261227_095031.sql` a été créé.
+
+![Étape 5](etape5.png)
