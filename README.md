@@ -148,3 +148,25 @@ ON universite.* TO 'lab9_user'@'localhost';
 
 ![Export](etape6_export.png)
 ![Import](etape6_import.png)
+
+## Étape 7 : Livrables
+
+**Fichiers Python :** `db.py`, `models.py`, `cli.py`, `backup.py`.
+
+**Captures Workbench :** Performance Dashboard et création de l'utilisateur (voir étape 6).
+
+**Script de test :** `test.bat`
+
+```bat
+test.bat
+```
+
+Le script :
+1. ajoute un cours avec la CLI et affiche la liste ;
+2. sauvegarde la base `universite` avec `backup.py` ;
+3. restaure le dump dans `universite_test` ;
+4. affiche les cours restaurés.
+
+**Résultat :** le cours `Cours Test` est présent dans `universite_test`, la restauration fonctionne.
+
+![Étape 7](etape7.png)
