@@ -49,3 +49,26 @@ conn.close()
 **Résultat :** `True`, la connexion fonctionne.
 
 ![Étape 2](etape2.png)
+
+
+## Étape 3 : ORM SQLAlchemy
+
+Le fichier `models.py` définit les modèles : `Etudiant`, `Professeur`, `Cours`, `Enseignement`, `Inscription` et `Examen`.
+
+**Explication :**
+- L'ORM permet de manipuler les tables comme des classes Python.
+- `ForeignKey` relie les tables et `relationship` permet de naviguer entre les objets.
+- `Session` servira aux opérations CRUD.
+
+**Création des tables :**
+
+```python
+from models import Base, engine
+Base.metadata.create_all(engine)
+```
+
+`create_all` crée uniquement les tables absentes (ici `examen`) sans modifier les tables existantes.
+
+**Résultat :** la base `universite` contient les tables des six modèles.
+
+![Étape 3](etape3.png)
