@@ -25,3 +25,27 @@ pip list
 **Résultat :** les bibliothèques sont installées avec succès.
 
 ![Étape 1](etape1.png)
+
+
+## Étape 2 : Script de connexion avec pooling
+
+Le fichier `db.py` crée un pool de 5 connexions à la base `universite`.
+
+**Explication :**
+- Le pooling réutilise des connexions déjà ouvertes au lieu d'en créer une à chaque demande.
+- `get_conn()` fournit une connexion du pool.
+- `autocommit=False` : les modifications doivent être validées avec `commit()`.
+- `conn.close()` rend la connexion au pool.
+
+**Test :**
+
+```python
+from db import get_conn
+conn = get_conn()
+print(conn.is_connected())
+conn.close()
+```
+
+**Résultat :** `True`, la connexion fonctionne.
+
+![Étape 2](etape2.png)
