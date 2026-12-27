@@ -72,3 +72,29 @@ Base.metadata.create_all(engine)
 **Résultat :** la base `universite` contient les tables des six modèles.
 
 ![Étape 3](etape3.png)
+
+
+## Étape 4 : CLI Python avec Click
+
+Le fichier `cli.py` permet de gérer les cours depuis le terminal.
+
+**Commandes :**
+
+```bat
+python cli.py add-course "Programmation Python"
+python cli.py list-courses
+python cli.py update-course 3 "Python Avancé"
+python cli.py delete-course 3
+```
+
+**Explication :**
+- `add-course` : ajoute un cours (3 crédits par défaut).
+- `list-courses` : affiche tous les cours.
+- `update-course` : modifie le titre d'un cours à partir de son id.
+- `delete-course` : supprime un cours à partir de son id.
+
+**Correction :** la colonne `code` étant obligatoire et unique, le script génère un code automatiquement (option `--code` possible).
+
+**Résultat :** l'ajout, l'affichage, la modification et la suppression fonctionnent.
+
+![Étape 4](etape4.png)
