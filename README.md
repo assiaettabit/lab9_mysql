@@ -116,3 +116,35 @@ dir dump_*
 **Résultat :** le fichier `dump_universite_20261227_095031.sql` a été créé.
 
 ![Étape 5](etape5.png)
+
+
+## Étape 6 : Administration avec MySQL Workbench
+
+**1. Connexion :** instance locale `MySQL80`.
+
+**2. État du serveur :** la page Server Status affichait l'erreur `Unable to execute command chcp` (variable PATH). Les informations ont été obtenues en SQL :
+
+```sql
+SHOW GLOBAL STATUS WHERE Variable_name IN
+('Uptime','Threads_connected','Threads_running','Questions','Slow_queries');
+```
+
+![État du serveur](etape6_status.png)
+
+**3. Performance Dashboard :** suivi du trafic réseau, de l'activité MySQL et d'InnoDB.
+
+![Dashboard](etape6_dashboard.png)
+
+**4. Utilisateur applicatif :** `lab9_user@localhost`, avec des droits limités à la base `universite`.
+
+```sql
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON universite.* TO 'lab9_user'@'localhost';
+```
+
+![Utilisateur](etape6_user.png)
+
+**5. Export et import :** la base `universite` a été exportée dans `export_universite.sql`, puis importée dans `universite_test`.
+
+![Export](etape6_export.png)
+![Import](etape6_import.png)
